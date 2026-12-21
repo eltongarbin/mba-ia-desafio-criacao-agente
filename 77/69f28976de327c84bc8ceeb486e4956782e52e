@@ -1,0 +1,57 @@
+src/residencial_aurora/api.py
+  s_716784cd1c0143::t_1e718b19e58268 1-73,78-97,99-266
+  s_716784cd1c0143::t_c140fc5ef6d7c2 74-77
+  s_716784cd1c0143::t_67540afea8bd34 98
+src/residencial_aurora/reset.py
+  s_716784cd1c0143::t_32abfded14e2b6 1-27
+src/residencial_aurora/__init__.py
+  s_716784cd1c0143::t_de8ca07ea73ea8 1
+src/residencial_aurora/storage.py
+  s_716784cd1c0143::t_23aa309b697d62 1-60,69-275,277-296,298-308,310-393,395-463,465-476,478-538,540-576,578-584,586
+  s_716784cd1c0143::t_58e44f2c493a35 276,297,309,394,464,477,539,577,585
+  s_716784cd1c0143::t_2f7f95d6aee7bc 61-68
+src/residencial_aurora/tools.py
+  s_716784cd1c0143::t_4934de24676189 1-102
+tests/test_tools.py
+  s_716784cd1c0143::t_62499bbc1240f7 1-51
+tests/test_storage.py
+  s_716784cd1c0143::t_c97ff1503685b3 1-24
+src/residencial_aurora/regulation.py
+  s_716784cd1c0143::t_46f6d57bfab433 30
+  s_716784cd1c0143::t_033c7195324d9e 33-35
+  s_716784cd1c0143::t_a306c96f13488c 1-29,31-32,36-74
+tests/test_api.py
+  s_716784cd1c0143::t_9003bc03d12ed6 183-188
+  s_716784cd1c0143::t_2e20540be4505b 10
+  s_716784cd1c0143::t_80bca60ba5d6f8 31-33
+  s_716784cd1c0143::t_ee64d39c8fd5ca 1-9,11-30,34-182,189-197
+  s_716784cd1c0143::t_6634073578f036 198-252
+src/residencial_aurora/agents.py
+  s_716784cd1c0143::t_c18848990cde2b 21
+  s_716784cd1c0143::t_2ab7645030ec45 1-20,22-81
+tests/test_regulation.py
+  s_716784cd1c0143::t_9704bc6f9256ad 1-15
+pyproject.toml
+  s_716784cd1c0143::t_bc152b479f9324 1-9,11-32
+  s_716784cd1c0143::t_33aaf63aae9ac5 10
+README.md
+  s_716784cd1c0143::t_9dc4436c1f3897 1,3,5,7-12,14,16,18,20-24,26,28,30,32-34,36,38-41,44,46,48,50-53,56,58,60-64,66
+uv.lock
+  s_716784cd1c0143::t_285729dbc73d7d 1-2070
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7769f28976de327c84bc8ceeb486e4956782e52e",
+  "prompts": {},
+  "sessions": {
+    "s_716784cd1c0143": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fbb0ff16-d17a-4382-b4fd-3d115fe8f96a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
