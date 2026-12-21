@@ -1,0 +1,1 @@
+"""Residencial Aurora condominium assistant."""
