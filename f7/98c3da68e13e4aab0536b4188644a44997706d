@@ -1,0 +1,111 @@
+tests/test_regulation.py
+  s_8c0f56ef794235::t_d27e63735343d6 16-21
+README.md
+  s_d333a839537fca::t_ed167479a037ed 24
+  s_d333a839537fca::t_fe730a78c2ff86 20
+  s_5670f3cd2cd39f::t_d47759223e9bdc 58,60,62-83
+  s_d333a839537fca::t_0b0c588a6cb7ec 11
+src/residencial_aurora/storage.py
+  s_5284ce98abf0d9::t_e3359cf9738718 87-88
+  s_d333a839537fca::t_5db63b4499ea85 143-151
+  s_d333a839537fca::t_ce3060b622a70a 543,547-559,563-599
+  s_5284ce98abf0d9::t_f5f90cf0f1a22a 89
+  s_0141a6f0af9ae3::t_c114193837c691 600
+src/residencial_aurora/api.py
+  s_d333a839537fca::t_524599a76436d9 324,326
+  s_d333a839537fca::t_db4cd07e91e2b8 341
+  s_5670f3cd2cd39f::t_2600111bd0e6ce 409-412
+  s_d333a839537fca::t_aa92fecff11099 360-362
+  s_d333a839537fca::t_913968a85c984f 114,118,127-128,132-136
+  s_d333a839537fca::t_4ce3c4b3454365 291-293,296
+  s_d333a839537fca::t_66699348072ac7 398
+  s_5670f3cd2cd39f::t_e41af87eefe393 400-403
+  s_d333a839537fca::t_fd287d61a2adce 224-225,229-231
+  s_d333a839537fca::t_853961cd6562da 47
+  s_5670f3cd2cd39f::t_62bd2c14d62230 299-310
+  s_5670f3cd2cd39f::t_618dd21a947af2 71-96
+  s_d333a839537fca::t_14b9cd27082518 377-382,385-386
+  s_5670f3cd2cd39f::t_97fb0a88d702fb 389-392
+  s_d333a839537fca::t_fdb59fc5863637 358,365
+  s_d333a839537fca::t_aef521834534b8 312,316
+  s_d333a839537fca::t_cda4a5702322b6 165-167,176,181-223,226-228,232-239,242-254
+  s_d333a839537fca::t_e54fa87903b4eb 26-29
+  s_d333a839537fca::t_cb56d919f2efd4 405,407
+  s_5670f3cd2cd39f::t_51030e65e2be9c 345-352
+  s_5670f3cd2cd39f::t_58eb7c0b3644d8 329-339
+  s_d333a839537fca::t_ecdcdfb099949a 240-241
+  s_d333a839537fca::t_c57dca3b0d0492 263
+  s_d333a839537fca::t_0cebda6638d2c4 325
+  s_d333a839537fca::t_ff4066eba176ee 356,394
+  s_d333a839537fca::t_8ef4f316374f2c 396-397
+  s_d333a839537fca::t_5871de79b212d9 414,416
+  s_d333a839537fca::t_4a33b95b46367a 170-171,177-180
+  s_d333a839537fca::t_d75b46d9a6dab3 7,10
+  s_d333a839537fca::t_1dcab62280d7b9 255
+src/residencial_aurora/regulation.py
+  s_8c0f56ef794235::t_d82c1d4df37d93 46
+  s_8c0f56ef794235::t_e4e81538c20857 19-21
+tests/test_api.py
+  s_5670f3cd2cd39f::t_c346d1518a150e 381-384
+  s_5670f3cd2cd39f::t_ff9a8feac9e63f 575-898
+  s_d333a839537fca::t_87f6111b314e3d 59-92
+  s_5284ce98abf0d9::t_ccc7031fba1d77 232-234
+  s_5670f3cd2cd39f::t_3e305ec6a51104 46
+  s_5670f3cd2cd39f::t_2c71cb27d6cca5 38-40
+  s_d333a839537fca::t_701a202d04f405 4
+  s_d333a839537fca::t_0f955233557175 3,5-6
+  s_5284ce98abf0d9::t_5768570fa5902c 244-277
+  s_5284ce98abf0d9::t_a1d90082f88702 205
+  s_d333a839537fca::t_38c39ae966aa4d 331-332,419-574
+  s_5670f3cd2cd39f::t_9fc2722344ef3d 333-380,385-418
+tests/test_storage.py
+  s_d333a839537fca::t_1cae70174ccbf5 25-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f798c3da68e13e4aab0536b4188644a44997706d",
+  "prompts": {},
+  "sessions": {
+    "s_0141a6f0af9ae3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2234e305-b988-4dd3-b9d9-d1eccdb983af",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_5284ce98abf0d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cd487896-8bbd-4ff9-bb8d-73a00e0fdfe3",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_5670f3cd2cd39f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f7ad895a-73be-4cb4-8e45-010d251cf427",
+        "model": "unknown"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_8c0f56ef794235": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef84cc7a-4a35-49ca-ab1e-b6ebbc7f9ef2",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    },
+    "s_d333a839537fca": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5fa8b015-9bfa-48f5-87b1-b9c5cac964fa",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Elton Nascimento <elton.nascimento@ifood.com.br>"
+    }
+  }
+}
