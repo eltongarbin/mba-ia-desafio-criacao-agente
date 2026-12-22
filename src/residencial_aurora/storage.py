@@ -84,6 +84,9 @@ class DomainStore:
             self.database_path.parent.mkdir(parents=True, exist_ok=True)
             conn = self._connect()
             try:
+                # ADK sessions and domain data share this SQLite file. WAL lets
+                # readers proceed alongside the serialized API write flows.
+                conn.execute("PRAGMA journal_mode = WAL")
                 conn.executescript(
                     """
                     CREATE TABLE IF NOT EXISTS apartments (
@@ -137,6 +140,15 @@ class DomainStore:
                     );
                     CREATE INDEX IF NOT EXISTS ix_confirmations_pending
                         ON confirmations(session_id, status, created_at);
+                    CREATE TABLE IF NOT EXISTS confirmation_audit_outbox (
+                        confirmation_id TEXT PRIMARY KEY REFERENCES confirmations(id),
+                        session_id TEXT NOT NULL REFERENCES session_bindings(session_id),
+                        payload_json TEXT NOT NULL,
+                        created_at TEXT NOT NULL,
+                        delivered_at TEXT
+                    );
+                    CREATE INDEX IF NOT EXISTS ix_confirmation_audit_outbox_pending
+                        ON confirmation_audit_outbox(session_id, delivered_at, created_at);
                     CREATE TABLE IF NOT EXISTS session_events (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         session_id TEXT NOT NULL REFERENCES session_bindings(session_id),
@@ -528,12 +540,63 @@ class DomainStore:
             else:
                 raise RuntimeError(f"Unknown pending action: {row['action']}")
 
+            resolved_at = _now()
             conn.execute(
                 """UPDATE confirmations SET status = ?, result_json = ?, resolved_at = ?
                    WHERE id = ? AND status = 'pending'""",
-                (state, _json(result), _now(), confirmation_id),
+                (state, _json(result), resolved_at, confirmation_id),
+            )
+            audit = {
+                "tipo": "decisao_confirmacao",
+                "id": confirmation_id,
+                "decisao": "aprovada" if approve else "negada",
+                "resultado": result,
+            }
+            conn.execute(
+                """INSERT INTO confirmation_audit_outbox
+                   (confirmation_id, session_id, payload_json, created_at)
+                   VALUES (?, ?, ?, ?)""",
+                (confirmation_id, session_id, _json(audit), resolved_at),
             )
             return result
+
+    def pending_confirmation_audits(
+        self, session_id: str | None = None
+    ) -> list[dict[str, Any]]:
+        query = """SELECT confirmation_id, session_id, payload_json
+                   FROM confirmation_audit_outbox WHERE delivered_at IS NULL"""
+        params: tuple[Any, ...] = ()
+        if session_id is not None:
+            query += " AND session_id = ?"
+            params = (session_id,)
+        query += " ORDER BY created_at, confirmation_id"
+        with self._connection() as conn:
+            rows = conn.execute(query, params).fetchall()
+        return [
+            {
+                "confirmation_id": row["confirmation_id"],
+                "session_id": row["session_id"],
+                "payload": json.loads(row["payload_json"]),
+            }
+            for row in rows
+        ]
+
+    def mark_confirmation_audit_delivered(self, confirmation_id: str) -> None:
+        with self._transaction() as conn:
+            conn.execute(
+                """UPDATE confirmation_audit_outbox SET delivered_at = ?
+                   WHERE confirmation_id = ? AND delivered_at IS NULL""",
+                (_now(), confirmation_id),
+            )
+
+    def confirmation_audit_pending(self, confirmation_id: str) -> bool:
+        with self._connection() as conn:
+            row = conn.execute(
+                """SELECT 1 FROM confirmation_audit_outbox
+                   WHERE confirmation_id = ? AND delivered_at IS NULL""",
+                (confirmation_id,),
+            ).fetchone()
+        return row is not None
 
     def adk_event_count(self, session_id: str) -> int:
         with self._connection() as conn:

@@ -16,6 +16,9 @@ _STOP_WORDS = {
     "se", "sem", "sobre", "tem", "um", "uma", "voce", "funciona",
 }
 
+# Canonicalize common inflected forms so a singular question matches plural text.
+_SEARCH_TERM_ALIASES = {"domingos": "domingo"}
+
 
 class Regulation:
     """Keep the full text local and return only the best-matching article(s)."""
@@ -40,7 +43,7 @@ class Regulation:
     @staticmethod
     def _terms(text: str) -> set[str]:
         return {
-            token
+            _SEARCH_TERM_ALIASES.get(token, token)
             for token in re.findall(r"[a-z0-9]+", normalize(text))
             if len(token) > 2 and token not in _STOP_WORDS
         }

@@ -13,3 +13,9 @@ def test_article_markers_and_chapter_boundaries_are_parsed():
     assert pool_hours["trechos"]
     assert pool_hours["trechos"][0]["artigo"] == "Art. 22"
     assert "22h" in pool_hours["trechos"][0]["texto"]
+
+    sunday_pool_hours = regulation.search("Qual é o horário da piscina no domingo?")
+    assert sunday_pool_hours["trechos"]
+    assert sunday_pool_hours["trechos"][0]["artigo"] == "Art. 22"
+    assert "9h" in sunday_pool_hours["trechos"][0]["texto"]
+    assert "20h" in sunday_pool_hours["trechos"][0]["texto"]
